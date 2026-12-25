@@ -74,7 +74,9 @@ uart:
           std::string hex_str = "";
           for (size_t i = 0; i < bytes.size(); i++) {
             if (i > 0) hex_str += " ";
-            hex_str += str_snprintf("0x%02X", 5, bytes[i]);
+            char buf[6];
+            snprintf(buf, sizeof(buf), "0x%02X", bytes[i]);
+            hex_str += buf;
           }
           
           // Log with INFO level instead of DEBUG

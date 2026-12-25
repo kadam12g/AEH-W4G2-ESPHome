@@ -3,6 +3,7 @@
 #include "common_types.h"
 #include "esphome/core/log.h"
 #include "esphome/core/helpers.h"
+#include <cstdio>
 
 namespace esphome {
 namespace hisense_ac {
@@ -331,7 +332,9 @@ void CommandSender::log_hex_message(const char* prefix, const uint8_t* data, siz
   
   for (size_t i = 0; i < len; i++) {
     if (i > 0) hex_str += " ";
-    hex_str += str_sprintf("%02X", data[i]);
+    char buf[3];
+    snprintf(buf, sizeof(buf), "%02X", data[i]);
+    hex_str += buf;
   }
   
   ESP_LOGD(TAG, "%s (%zu bytes): %s", prefix, len, hex_str.c_str());
